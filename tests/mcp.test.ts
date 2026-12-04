@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { analyser, empreinte, nettoyer, signer, verifierSignature } from "@/lib/mcp/garde";
 import { lireCreation, lireVisite } from "@/lib/mcp/liens";
 import { creerGestionnaire } from "@/lib/mcp/serveur";
+import { pieces } from "@/lib/museum";
 
 const JETON = randomBytes(32).toString("base64url");
 const gestionnaire = creerGestionnaire(`jury:${empreinte(JETON).toString("hex")}:lecture+ecriture`);
@@ -27,6 +28,12 @@ async function connecter(jeton?: string) {
 
 const texte = (r: { content?: unknown }) => (r.content as { text?: string }[]).map((c) => c.text ?? "").join("\n");
 const parametre = (url: string, nom: string) => new URL(url).searchParams.get(nom);
+
+describe("catalogue partagé", () => {
+  it("garde les pièces du musée non modifiables", () => {
+    expect(Object.isFrozen(pieces)).toBe(true);
+  });
+});
 
 describe("catalogue des tools", () => {
   it("expose 4 tools décrits, dont un seul qui exige un jeton", async () => {

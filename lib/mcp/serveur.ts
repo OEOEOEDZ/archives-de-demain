@@ -140,6 +140,12 @@ const VOCABULAIRE = new Set(
     .filter((m) => m.length >= 3),
 );
 
+// Chaque fiche est normalisée une fois : la recherche ne refait plus ce travail
+// pour chaque mot de la requête, ni à chaque appel du tool.
+const TEXTE_RECHERCHE = new Map(
+  pieces.map((p) => [p.id, sansAccents(`${p.title} ${p.text} ${p.complement}`)]),
+);
+
 const texteLibre = (max: number) => z.string().trim().min(1).max(max);
 
 export const rechercherArchives = outil({
@@ -168,7 +174,7 @@ export const rechercherArchives = outil({
         (de === undefined || p.year >= de) &&
         (a === undefined || p.year <= a) &&
         (n === "toutes" || (n === "imaginees") === p.fiction) &&
-        mots.every((m) => sansAccents(`${p.title} ${p.text} ${p.complement}`).includes(m)),
+        mots.every((m) => TEXTE_RECHERCHE.get(p.id)!.includes(m)),
     );
     if (trouvees.length === 0) return { texte: "Aucune pièce ne correspond. Essayez un mot plus large ou une autre salle." };
     const liste = trouvees.slice(0, limite);
