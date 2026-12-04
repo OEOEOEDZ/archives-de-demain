@@ -33,9 +33,9 @@ Chaque amélioration est une PR courte, avec une mesure avant et après :
 
 | Étape | Avant | Après |
 |-------|-------|-------|
-| Couverture des lignes | 14 % | 68 % (tests du catalogue, des scènes canvas, du rendu des pages) |
+| Couverture des lignes | 14 % | 81 %, 138 tests (catalogue, scènes canvas, pages, vitrines, Réserve 2046, Atelier, plan, Mémoire 2046) |
 | Issues SonarCloud | 5 | 0 (dont une suggestion refusée car elle aurait cassé le générateur des visuels : corrigée autrement, preuve à l'appui) |
-| Logique testable | dans les composants React | extraite dans `lib/` (mélange, hasard déterministe, navigation entre vitrines) |
+| Logique testable | dans les composants React | extraite dans `lib/` (mélange, hasard déterministe, navigation entre vitrines, carnet et Mémoire 2046) |
 
 Nous corrigeons la cause, jamais le symptôme : aucune issue SonarCloud n'est ignorée. La seule acceptée est celle que l'organisateur autorise sur la ligne d'appel imposée.
 
