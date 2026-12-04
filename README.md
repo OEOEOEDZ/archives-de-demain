@@ -13,7 +13,7 @@ Ce dépôt est notre ligne de production, inscrite et évaluée en continu par [
 | **Jidoka**, la ligne s'arrête au premier défaut | `main` protégée : PR obligatoire, aucun push direct ni force push, deux contrôles exigés avant toute fusion ([`ci.yml`](.github/workflows/ci.yml) et [`sonar-pr.yml`](.github/workflows/sonar-pr.yml)) |
 | **Andon**, le défaut se voit tout de suite | La [PR #6](https://github.com/OEOEOEDZ/archives-de-demain/pull/6) a été bloquée par le Quality Gate (nouveau code couvert à 75,5 % au lieu de 80 %), puis corrigée à la cause avec des tests d'interaction |
 | **Poka-yoke**, l'erreur rendue impossible | Actions épinglées par SHA ([`zizmor.yml`](.github/zizmor.yml)), installation npm sans scripts et sans version de moins de 7 jours ([`.npmrc`](.npmrc)) |
-| **Kaizen**, mieux un peu, souvent, mesuré | Couverture de 14 % à près de 80 %, 116 tests, issues SonarCloud de 5 à 0, chaque étape dans une PR courte : voir le [journal](docs/tps.md#journal-kaizen) |
+| **Kaizen**, mieux un peu, souvent, mesuré | Couverture de 14 % à 81 %, 138 tests, issues SonarCloud de 5 à 0, chaque étape dans une PR courte : voir le [journal](docs/tps.md#journal-kaizen) |
 | **Exercice d'andon**, prouver que la ligne sait s'arrêter | Défaut injecté exprès sur une branche, quatre arrêts de l'usine Toyota au poste « Tests » puis quatre redémarrages, déclarés ici : [exercice d'andon](docs/tps.md#exercice-dandon) |
 | **Genchi genbutsu**, aller voir sur place | Une suggestion SonarCloud (S7767) refusée car elle aurait cassé le générateur des visuels : la preuve par valeurs de référence est dans [`tests/prng.test.ts`](tests/prng.test.ts) |
 
