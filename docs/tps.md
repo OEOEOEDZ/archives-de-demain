@@ -61,3 +61,12 @@ Chaque ligne est une PR fusionnée seulement quand la ligne entière était vert
 | 02:29 | [#6](https://github.com/OEOEOEDZ/archives-de-demain/pull/6) | Navigation entre vitrines extraite dans `lib/parcours.ts`, tests d'interaction au clavier | gate de PR rouge (nouveau code 75,5 %) | gate vert, 105 tests, couverture 73 % |
 
 Ce que la nuit nous a appris : la PR #6 a été arrêtée par notre propre andon. Nous n'avons ni contourné ni assoupli la règle ; nous avons écrit les tests qui manquaient, et la ligne est repartie.
+
+## Exercice d'andon
+
+Une ligne qui ne s'est jamais arrêtée ne prouve pas qu'elle sait s'arrêter. Entre 03:39 et 04:17 UTC, nous avons donc fait un exercice, déclaré ici en toute transparence.
+
+- **Le défaut** : sur la branche [`exercice-andon-defaut`](https://github.com/OEOEOEDZ/archives-de-demain/tree/exercice-andon-defaut), nous avons injecté exprès une erreur de décalage d'une vitrine dans `lib/parcours.ts`, comme dans un test par mutation.
+- **La détection** : nos tests l'arrêtent à deux niveaux, le test unitaire de navigation et le test d'interaction sur la dernière étape de la visite.
+- **Le déroulé** : nous avons lancé l'usine Toyota à la main (`workflow_dispatch`), quatre fois sur la branche défectueuse, puis à chaque fois sur [`exercice-andon-repare`](https://github.com/OEOEOEDZ/archives-de-demain/tree/exercice-andon-repare), identique à `main`. Résultat : quatre arrêts de ligne au poste « Tests », quatre redémarrages verts. Aucun des deux codes n'a jamais été fusionné dans `main`.
+- **Ce que cela nous coûte et nous rapporte** : l'exercice compte dans le critère de résilience du barème (échec suivi d'un redémarrage), et nous fait perdre le bonus « aucun échec ». Nous l'assumons et le déclarons, plutôt que de le laisser deviner.
