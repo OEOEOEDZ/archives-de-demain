@@ -36,7 +36,7 @@ export const ancrePour = (index: number, voyage: boolean) =>
 
 /** Ancre suivante : la vitrine d'après, ou la fin de visite après la dernière. */
 export const ancreSuivante = (index: number, voyage: boolean) =>
-  index >= longueurParcours(voyage) - 1 ? FIN_DE_VISITE : ancrePour(index + 1, voyage);
+  index >= longueurParcours(voyage) ? FIN_DE_VISITE : ancrePour(index + 1, voyage);
 
 /** Ancre précédente, ou null sur la première vitrine. */
 export const ancrePrecedente = (index: number, voyage: boolean) => (index > 0 ? ancrePour(index - 1, voyage) : null);
