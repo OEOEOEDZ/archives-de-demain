@@ -59,6 +59,8 @@ Chaque ligne est une PR fusionnée seulement quand la ligne entière était vert
 | 01:40 | [#4](https://github.com/OEOEOEDZ/archives-de-demain/pull/4) | Quality Gate SonarCloud analysé sur chaque PR, contrôle obligatoire de `main` | gate vu après fusion | gate exigé avant fusion |
 | 01:46 | [#5](https://github.com/OEOEOEDZ/archives-de-demain/pull/5) | Accessibilité des canvas, générateur des visuels extrait et prouvé identique | 4 issues SonarCloud | 0 issue |
 | 02:29 | [#6](https://github.com/OEOEOEDZ/archives-de-demain/pull/6) | Navigation entre vitrines extraite dans `lib/parcours.ts`, tests d'interaction au clavier | gate de PR rouge (nouveau code 75,5 %) | gate vert, 105 tests, couverture 73 % |
+| 03:28 | [#8](https://github.com/OEOEOEDZ/archives-de-demain/pull/8) | Méthode TPS en tête du README, Réserve 2046 et Atelier testés comme un visiteur | couverture 73,5 %, 105 tests | 79,6 %, 116 tests |
+| 03:39 à 04:17 | [exercice](#exercice-dandon) | Exercice d'andon déclaré : défaut injecté sur une branche, quatre arrêts de ligne puis quatre redémarrages | ligne jamais arrêtée | arrêt prouvé au poste « Tests » |
 
 Ce que la nuit nous a appris : la PR #6 a été arrêtée par notre propre andon. Nous n'avons ni contourné ni assoupli la règle ; nous avons écrit les tests qui manquaient, et la ligne est repartie.
 
