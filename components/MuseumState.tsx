@@ -1,9 +1,16 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { pieceById } from "@/lib/museum";
-
-const KEY = "kernel-zombies.carnet.v2";
+import {
+  basculerSouvenir,
+  CLE_CARNET,
+  DELAI_AVANT_OUBLI,
+  DELAI_ENTRE_OUBLIS,
+  lireCarnet,
+  MEMOIRE_INITIALE,
+  MEMOIRE_PLEINE,
+  oublier,
+} from "@/lib/carnet";
 
 type State = {
   memory: number;
@@ -26,35 +33,37 @@ export const useMuseum = () => {
  * revient à 100 % quand il ouvre une vitrine, garde un souvenir ou ravive une création.
  */
 export default function MuseumState({ children }: { children: React.ReactNode }) {
-  const [memory, setMemory] = useState(84);
+  const [memory, setMemory] = useState(MEMOIRE_INITIALE);
   const [saved, setSaved] = useState<string[]>([]);
   const [storageOk, setStorageOk] = useState(true);
   const nextFade = useRef(0);
 
   const delay = useCallback(() => {
-    nextFade.current = performance.now() + 18000;
+    nextFade.current = performance.now() + DELAI_AVANT_OUBLI;
   }, []);
 
   const restore = useCallback(() => {
-    setMemory(100);
+    setMemory(MEMOIRE_PLEINE);
     delay();
   }, [delay]);
 
   useEffect(() => {
     delay();
+    let carnet: string[] | null = null;
     try {
-      const prev = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-      if (Array.isArray(prev)) setSaved(prev.filter((id) => typeof id === "string" && pieceById(id)));
+      carnet = lireCarnet(localStorage.getItem(CLE_CARNET));
     } catch {
-      setStorageOk(false);
+      // Stockage bloqué par le navigateur : traité comme illisible.
     }
+    if (carnet) setSaved(carnet);
+    else setStorageOk(false);
     const events = ["pointerdown", "keydown", "wheel"] as const;
     events.forEach((e) => document.addEventListener(e, delay, { passive: true }));
     document.addEventListener("visibilitychange", delay);
     const t = setInterval(() => {
       if (document.hidden || performance.now() < nextFade.current) return;
-      setMemory((m) => Math.max(0, m - 1));
-      nextFade.current = performance.now() + 14000;
+      setMemory(oublier);
+      nextFade.current = performance.now() + DELAI_ENTRE_OUBLIS;
     }, 1000);
     return () => {
       events.forEach((e) => document.removeEventListener(e, delay));
@@ -66,10 +75,10 @@ export default function MuseumState({ children }: { children: React.ReactNode })
   const toggleSave = useCallback(
     (id: string) => {
       setSaved((prev) => {
-        const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-        if (!prev.includes(id)) restore();
+        const { carnet: next, ajoute } = basculerSouvenir(prev, id);
+        if (ajoute) restore();
         try {
-          localStorage.setItem(KEY, JSON.stringify(next));
+          localStorage.setItem(CLE_CARNET, JSON.stringify(next));
         } catch {
           setStorageOk(false);
         }
